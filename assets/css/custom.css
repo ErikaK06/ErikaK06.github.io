@@ -331,7 +331,7 @@ a:active,
   margin-bottom: 8px;
 }
 .tech-list > li::before {
-  content: "\25C6";            /* ромб */
+  content: "\25C6";         
   position: absolute;
   left: 0;
   color: #0ec96c;
@@ -390,3 +390,287 @@ a:active,
 .steps-list li {
   color: #1f2a44;
 }
+
+.skill-progress .xp-panel {
+  background: #fff;
+  border: 1px solid #e6e9f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(20, 30, 60, .06);
+  margin-bottom: 24px;
+}
+
+/* XP / lygis / rangas – Flexbox */
+.xp-info { display: flex; gap: 16px; flex-wrap: wrap; }
+.xp-info-item {
+  flex: 1 1 200px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 10px;
+}
+.xp-info-item i { font-size: 1.4rem; }
+.xp-info-item .label { display: block; font-size: .8rem; opacity: .75; }
+.xp-info-item strong { font-size: 1.4rem; }
+.xp-total { background: #e3efff; color: #1b4f9c; }
+.xp-level { background: #efe6ff; color: #5b3aa8; }
+.xp-rank  { background: #dff5e5; color: #1d7a3a; }
+
+/* Progreso juosta */
+.xp-progress { margin-top: 18px; }
+.xp-progress-title { font-weight: 600; margin-bottom: 6px; }
+.xp-bar {
+  width: 100%; height: 20px;
+  background: #dde1ea;           /* likusi dalis */
+  border-radius: 999px; overflow: hidden;
+}
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2f6bff, #4da3ff);  /* užpildyta dalis */
+  color: #fff; font-size: .75rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 10px; border-radius: 999px;
+}
+
+/* Statistika */
+.xp-stats {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid #e6e9f0;
+}
+.stat-item { display: flex; align-items: center; gap: 8px; }
+.stat-item i { color: #5b3aa8; }
+
+/* Kanban lenta – Grid */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.kanban-column {
+  background: #f7f8fb;
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 200px;
+  border-top: 3px solid;
+}
+.column-planned  { border-top-color: #f5a623; }
+.column-learning { border-top-color: #2f6bff; }
+.column-done     { border-top-color: #25a85a; }
+.kanban-title { font-size: 1.1rem; margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+.column-planned .kanban-title  { color: #b7740a; }
+.column-learning .kanban-title { color: #1b4f9c; }
+.column-done .kanban-title     { color: #1d7a3a; }
+.kanban-cards { display: flex; flex-direction: column; gap: 12px; }
+
+/* Kortelės */
+.skill-card {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid #e6e9f0; border-radius: 10px;
+  padding: 12px; box-shadow: 0 2px 8px rgba(20, 30, 60, .05);
+}
+.skill-card-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; background: #eef1f7; font-size: 1.2rem;
+}
+.skill-card-body { flex: 1; }
+.skill-card-body h4 { font-size: 1rem; margin: 0 0 6px; }
+.skill-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge-status { font-size: .72rem; padding: 2px 8px; border-radius: 999px; }
+.status-planned  { background: #fdebc8; color: #b7740a; }
+.status-learning { background: #d9e8ff; color: #1b4f9c; }
+.status-done     { background: #d4f3df; color: #1d7a3a; }
+.skill-xp { font-size: .8rem; color: #667; }
+
+@media (max-width: 991px) {
+  .kanban { grid-template-columns: 1fr; }
+}
+
+.skill-progress .xp-panel {
+  background: #fff;
+  border: 1px solid #e6e9f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(20, 30, 60, .06);
+  margin-bottom: 24px;
+}
+
+/* XP / lygis / rangas – Flexbox */
+.xp-info { display: flex; gap: 16px; flex-wrap: wrap; }
+.xp-info-item {
+  flex: 1 1 200px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 10px;
+}
+.xp-info-item i { font-size: 1.4rem; }
+.xp-info-item .label { display: block; font-size: .8rem; opacity: .75; }
+.xp-info-item strong { font-size: 1.4rem; }
+.xp-total { background: #e3efff; color: #1b4f9c; }
+.xp-level { background: #efe6ff; color: #5b3aa8; }
+.xp-rank  { background: #dff5e5; color: #1d7a3a; }
+
+/* Progreso juosta */
+.xp-progress { margin-top: 18px; }
+.xp-progress-title { font-weight: 600; margin-bottom: 6px; }
+.xp-bar {
+  width: 100%; height: 20px;
+  background: #dde1ea;           /* likusi dalis */
+  border-radius: 999px; overflow: hidden;
+}
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2f6bff, #4da3ff);  /* užpildyta dalis */
+  color: #fff; font-size: .75rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 10px; border-radius: 999px;
+}
+
+/* Statistika */
+.xp-stats {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid #e6e9f0;
+}
+.stat-item { display: flex; align-items: center; gap: 8px; }
+.stat-item i { color: #5b3aa8; }
+
+/* Kanban lenta – Grid */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.kanban-column {
+  background: #f7f8fb;
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 200px;
+  border-top: 3px solid;
+}
+.column-planned  { border-top-color: #f5a623; }
+.column-learning { border-top-color: #2f6bff; }
+.column-done     { border-top-color: #25a85a; }
+.kanban-title { font-size: 1.1rem; margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+.column-planned .kanban-title  { color: #b7740a; }
+.column-learning .kanban-title { color: #1b4f9c; }
+.column-done .kanban-title     { color: #1d7a3a; }
+.kanban-cards { display: flex; flex-direction: column; gap: 12px; }
+
+/* Kortelės */
+.skill-card {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid #e6e9f0; border-radius: 10px;
+  padding: 12px; box-shadow: 0 2px 8px rgba(20, 30, 60, .05);
+}
+.skill-card-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; background: #eef1f7; font-size: 1.2rem;
+}
+.skill-card-body { flex: 1; }
+.skill-card-body h4 { font-size: 1rem; margin: 0 0 6px; }
+.skill-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge-status { font-size: .72rem; padding: 2px 8px; border-radius: 999px; }
+.status-planned  { background: #fdebc8; color: #b7740a; }
+.status-learning { background: #d9e8ff; color: #1b4f9c; }
+.status-done     { background: #d4f3df; color: #1d7a3a; }
+.skill-xp { font-size: .8rem; color: #667; }
+
+@media (max-width: 991px) {
+  .kanban { grid-template-columns: 1fr; }
+}
+
+/* ---------- PAPILDOMA 1: Paslaugų skilties animuotas gradientinis fonas ---------- */
+/* ===== Papildoma 1: Paslaugos – animuotas gradientas ===== */
+.services-page .services.section {
+  background: linear-gradient(-45deg, #93c5fd, #c4b5fd, #f9a8d4, #86efac);
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Visi tekstai tamsūs, kad būtų gerai matomi */
+.services-page .services h2,
+.services-page .services h3,
+.services-page .services h4,
+.services-page .services h5,
+.services-page .services p,
+.services-page .services li,
+.services-page .services ul,
+.services-page .services ol {
+  color: #1f2937 !important;
+}
+
+/* Lentelė */
+.services-page .services .table {
+  background: #ffffff;
+  --bs-table-bg: #ffffff;
+  --bs-table-striped-bg: #f3f4f6;
+  --bs-table-color: #1f2937;
+  --bs-table-striped-color: #1f2937;
+}
+.services-page .services .table th {
+  background: #1e3a8a !important;
+  color: #ffffff !important;
+}
+.services-page .services .table td {
+  color: #1f2937 !important;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- PAPILDOMA 2: „Apie“ skilties animuotos CSS figūros ---------- */
+.about-page .about.section { position: relative; overflow: hidden; }
+.about-page .about .container { position: relative; z-index: 1; }
+
+.shape { position: absolute; z-index: 0; opacity: .35; pointer-events: none; }
+
+/* Apskritimas – judėjimas (floating) */
+.shape-circle {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: #2f6bff; top: 12%; right: 8%;
+  animation: floatY 5s ease-in-out infinite;
+}
+/* Kvadratas – sukimasis (rotating) */
+.shape-square {
+  width: 70px; height: 70px; background: #25a85a;
+  bottom: 12%; left: 6%;
+  animation: rotate 8s linear infinite;
+}
+/* Trikampis – didėjimas/mažėjimas (scaling) */
+.shape-triangle {
+  width: 0; height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 70px solid #f5a623;
+  top: 55%; right: 15%;
+  animation: scale 4s ease-in-out infinite;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-30px); }
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes scale {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shape, .services-page .services.section { animation: none; }
+}
+
+/* Paslaugų skiltyje tekstas ant gradiento */
+.services-page .services h3,
+.services-page .services h4,
+.services-page .services h5,
+.services-page .services li,
+.services-page .services p { color: #fff; }
+.services-page .services .table th,
+.services-page .services .table td { color: #222; }
