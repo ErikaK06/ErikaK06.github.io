@@ -256,3 +256,227 @@
   // Pradinė būsena: „Siųsti“ neaktyvus, kol visi laukai neužpildyti teisingai
   updateSubmitState();
 })();
+
+
+/**
+ * ======================================================================
+ * JavaScript funkcijų taikymas – kompetencijų pažangos modulis (skills.html)
+ * ======================================================================
+ */
+(function () {
+  "use strict";
+
+  const containers = {
+    planned: document.getElementById("cardsPlanned"),
+    learning: document.getElementById("cardsLearning"),
+    done: document.getElementById("cardsDone")
+  };
+  if (!containers.planned) return; // ne kompetencijų pažangos puslapis
+
+  /* ------------------------------------------------------------------
+   * Duomenys
+   * ------------------------------------------------------------------ */
+
+  // 3 galimos būsenos
+  const STATUSES = {
+    planned: "Planuojama",
+    learning: "Mokomasi",
+    done: "Atlikta"
+  };
+
+  // 8 įgūdžiai (pavadinimas, būsena, XP 20–80). Bendra XP suma = 390 (≥ 300).
+  const DEFAULT_SKILLS = [
+    { id: 1, name: "FPGA / VHDL", icon: "bi-cpu", status: "planned", xp: 60 },
+    { id: 2, name: "RTOS (FreeRTOS)", icon: "bi-diagram-3", status: "planned", xp: 50 },
+    { id: 3, name: "PCB projektavimas (KiCad)", icon: "bi-motherboard", status: "learning", xp: 70 },
+    { id: 4, name: "Signalų apdorojimas (Matlab)", icon: "bi-activity", status: "learning", xp: 40 },
+    { id: 5, name: "IoT ir ryšio protokolai", icon: "bi-wifi", status: "learning", xp: 30 },
+    { id: 6, name: "C/C++ programavimas", icon: "bi-code-slash", status: "done", xp: 80 },
+    { id: 7, name: "Elektronikos schemos", icon: "bi-lightning-charge", status: "done", xp: 40 },
+    { id: 8, name: "Matavimo įranga", icon: "bi-speedometer2", status: "done", xp: 20 }
+  ];
+
+  // Lygių ir rangų lentelė
+  const LEVELS = [
+    { level: 1, min: 0, rank: "Pradedantysis" },
+    { level: 2, min: 50, rank: "Praktikantas" },
+    { level: 3, min: 150, rank: "Specialistas" },
+    { level: 4, min: 300, rank: "Profesionalas" }
+  ];
+
+  const STORAGE_KEY = "skillStatuses";
+
+  // Dabartinė būsena (masyvas objektų)
+  let skills = loadState();
+
+  /* ------------------------------------------------------------------
+   * Papildoma užduotis 1: Local Storage
+   * ------------------------------------------------------------------ */
+
+  // Išsaugo tik įgūdžių būsenas: { "1": "planned", ... }
+  function saveState() {
+    try {
+      const data = {};
+      skills.forEach((s) => (data[s.id] = s.status));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+      console.warn("Nepavyko išsaugoti į Local Storage:", e);
+    }
+  }
+
+  // Atkuria būsenas; jei nieko nėra / duomenys sugadinti – naudoja pradines.
+  function loadState() {
+    const fresh = DEFAULT_SKILLS.map((s) => ({ ...s }));
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fresh;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return fresh;
+      fresh.forEach((s) => {
+        if (Object.prototype.hasOwnProperty.call(STATUSES, saved[s.id])) {
+          s.status = saved[s.id];
+        }
+      });
+    } catch (e) {
+      console.warn("Nepavyko nuskaityti Local Storage, naudojamos pradinės būsenos:", e);
+    }
+    return fresh;
+  }
+
+  /* ------------------------------------------------------------------
+   * Skaičiavimo funkcijos
+   * ------------------------------------------------------------------ */
+
+  // Bendras XP – skaičiuojami tik „Atlikta“ įgūdžiai
+  function calculateXP() {
+    return skills.filter((s) => s.status === "done").reduce((sum, s) => sum + s.xp, 0);
+  }
+
+  // Lygis ir rangas pagal XP
+  function getLevelInfo(xp) {
+    let index = 0;
+    LEVELS.forEach((l, i) => {
+      if (xp >= l.min) index = i;
+    });
+    return { current: LEVELS[index], next: LEVELS[index + 1] || null };
+  }
+
+  // Progresas (%) nuo einamojo lygio pradžios iki kito lygio ribos
+  function calculateProgress(xp, info) {
+    if (!info.next) return 100; // 4 lygis – maksimalus progresas
+    const span = info.next.min - info.current.min;
+    return Math.round(((xp - info.current.min) / span) * 100);
+  }
+
+  /* ------------------------------------------------------------------
+   * Atvaizdavimo funkcijos (DOM)
+   * ------------------------------------------------------------------ */
+
+  // Sukuria vienos įgūdžio kortelės elementą
+  function createCard(skill) {
+    const card = document.createElement("article");
+    card.className = "skill-card";
+
+    const icon = document.createElement("div");
+    icon.className = "skill-card-icon";
+    const i = document.createElement("i");
+    i.className = "bi " + skill.icon;
+    icon.appendChild(i);
+
+    const body = document.createElement("div");
+    body.className = "skill-card-body";
+
+    const title = document.createElement("h4");
+    title.textContent = skill.name;
+
+    const meta = document.createElement("div");
+    meta.className = "skill-card-meta";
+    const badge = document.createElement("span");
+    badge.className = "badge-status status-" + skill.status;
+    badge.textContent = "Būsena: " + STATUSES[skill.status];
+    const xp = document.createElement("span");
+    xp.className = "skill-xp";
+    xp.textContent = "XP: " + skill.xp;
+    meta.append(badge, xp);
+
+    // Būsenos keitimo pasirinkimas
+    const select = document.createElement("select");
+    select.className = "skill-status-select";
+    select.setAttribute("aria-label", "Keisti įgūdžio „" + skill.name + "“ būseną");
+    Object.keys(STATUSES).forEach((key) => {
+      const option = document.createElement("option");
+      option.value = key;
+      option.textContent = STATUSES[key];
+      option.selected = key === skill.status;
+      select.appendChild(option);
+    });
+    select.addEventListener("change", () => changeStatus(skill.id, select.value));
+
+    body.append(title, meta, select);
+    card.append(icon, body);
+    return card;
+  }
+
+  // Perpiešia visas korteles pagal kategorijas
+  function renderCards() {
+    Object.keys(containers).forEach((status) => {
+      const box = containers[status];
+      box.textContent = "";
+      const list = skills.filter((s) => s.status === status);
+      if (list.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "kanban-empty";
+        empty.textContent = "Šioje kategorijoje įgūdžių nėra.";
+        box.appendChild(empty);
+        return;
+      }
+      list.forEach((s) => box.appendChild(createCard(s)));
+    });
+  }
+
+  // Atnaujina XP, lygį, rangą ir progreso juostą
+  function updateProgress() {
+    const xp = calculateXP();
+    const info = getLevelInfo(xp);
+    const percent = calculateProgress(xp, info);
+
+    document.getElementById("xpTotal").textContent = xp + " XP";
+    document.getElementById("xpLevel").textContent = info.current.level;
+    document.getElementById("xpRank").textContent = info.current.rank;
+
+    const bar = document.getElementById("xpBarFill");
+    bar.style.width = percent + "%";
+    bar.textContent = percent + "%";
+    bar.setAttribute("aria-valuenow", percent);
+  }
+
+  // Atnaujina statistiką: bendras skaičius, atlikti, procentas
+  function updateStats() {
+    const total = skills.length;
+    const done = skills.filter((s) => s.status === "done").length;
+    const percent = total ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("statDone").textContent = done;
+    document.getElementById("statPercent").textContent = percent + "%";
+  }
+
+  // Visko atnaujinimas vienu kvietimu (be puslapio perkrovimo)
+  function refreshModule() {
+    renderCards();
+    updateProgress();
+    updateStats();
+  }
+
+  // Įgūdžio būsenos keitimas
+  function changeStatus(id, newStatus) {
+    const skill = skills.find((s) => s.id === id);
+    if (!skill || !Object.prototype.hasOwnProperty.call(STATUSES, newStatus)) return;
+    skill.status = newStatus;
+    saveState();
+    refreshModule();
+  }
+
+  // Pradinis atvaizdavimas (po Local Storage atkūrimo)
+  refreshModule();
+})();

@@ -1,4 +1,3 @@
-
 body {
   font-family: "Times New Roman", serif;
 }
@@ -674,3 +673,189 @@ a:active,
 .services-page .services p { color: #fff; }
 .services-page .services .table th,
 .services-page .services .table td { color: #222; }
+
+/* ==========================================================
+   JavaScript formos (kontaktų forma) – pridėta laboratoriniam darbui
+   ========================================================== */
+
+.custom-contact-form .form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.custom-contact-form .rating-hint {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.custom-contact-form .rating-title {
+  margin: 8px 0 0;
+}
+
+.custom-contact-form .form-control {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-contact-form .form-control:focus {
+  border-color: #1fd76c;
+  background-color: transparent;
+  color: #ffffff;
+}
+
+/* Teisingai užpildytas laukas */
+.custom-contact-form .form-control.is-valid {
+  border-color: #1fd76c;
+  background-image: none;
+}
+
+/* Klaidingas laukas – raudonas rėmelis (realiu laiku) */
+.custom-contact-form .form-control.is-invalid {
+  border-color: #ff4d5e;
+  background-image: none;
+  box-shadow: 0 0 0 3px rgba(255, 77, 94, 0.2);
+}
+
+/* Klaidos tekstas po lauku */
+.custom-contact-form .field-error {
+  min-height: 0;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #ff6b7a;
+}
+
+.custom-contact-form .field-error:empty {
+  display: none;
+}
+
+/* Mygtukai */
+.custom-contact-form .form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.custom-contact-form button[type="submit"],
+.custom-contact-form .btn-clear {
+  background-color: #1fd76c !important;
+  color: #000000 !important;
+  border: 2px solid #1fd76c !important;
+  border-radius: 12px !important;
+  padding: 12px 26px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+.custom-contact-form .btn-clear {
+  background-color: transparent !important;
+  color: #1fd76c !important;
+}
+
+.custom-contact-form button[type="submit"]:hover:not(:disabled) {
+  color: #000000 !important;
+}
+
+.custom-contact-form .btn-clear:hover {
+  background-color: rgba(31, 215, 108, 0.15) !important;
+  color: #1fd76c !important;
+  box-shadow: none;
+}
+
+/* Neaktyvus mygtukas „Siųsti“ */
+.custom-contact-form button[type="submit"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Rezultato blokas po forma */
+.form-result {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-left: 5px solid #1fd76c;
+  border-radius: 10px;
+  background-color: rgba(31, 215, 108, 0.1);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.form-result[hidden] {
+  display: none;
+}
+
+.form-result .result-line {
+  margin: 0 0 4px;
+  color: #ffffff !important;
+}
+
+.form-result .result-line a {
+  color: #6cb8ff;
+  text-decoration: underline;
+}
+
+.form-result .result-average {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+}
+
+/* ==========================================================
+   Kompetencijų pažangos modulis – pridėta laboratoriniam darbui
+   ========================================================== */
+.skill-card .skill-xp { font-weight: 600; color: #222; }
+
+.skill-status-select {
+  margin-top: 8px;
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  color: #222;
+  background-color: #fff;
+  border: 1px solid #c9cfdb;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.skill-status-select:focus {
+  outline: 2px solid #1fd76c;
+  border-color: #1fd76c;
+}
+
+.kanban-empty {
+  margin: 0;
+  padding: 12px;
+  font-size: 0.9rem !important;
+  text-align: center;
+  opacity: 0.7;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+}
+
+.xp-bar-fill { transition: width 0.4s ease; }
+
+
+/* Skaitomumas baltame XP skydelyje ir šviesose kolonose */
+.skill-progress .xp-progress-title,
+.skill-progress .xp-stats,
+.skill-progress .stat-item,
+.skill-progress .stat-item strong {
+  color: #1f2a44 !important;
+}
+
+.skill-progress .xp-stats .stat-item i {
+  color: #5b3aa8;
+}
+
+.skill-progress .kanban-empty {
+  color: #4a5568 !important;
+  opacity: 1;
+  border: 1px dashed #9aa5b8;
+}
